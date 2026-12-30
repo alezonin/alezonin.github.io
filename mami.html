@@ -1,0 +1,682 @@
+<!-- ALESSANDRO - HUB STUDENTI UNIBS (Laboratorio di Marketing Plan e Generative AI) -->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="static/favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="static/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="static/favicon-32x32.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Laboratorio di Marketing Plan e Generative AI - UniBS | Alessandro Zonin</title>
+
+    <meta name="description" content="Materiali, canvas operativi e prompt per il Laboratorio di Marketing Plan e Generative AI - Università degli Studi di Brescia (MaMI, Mantova).">
+    <meta name="author" content="Alessandro Zonin">
+    <!-- Togli questa riga se vuoi che la pagina venga indicizzata su Google -->
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/landing.css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Intestazione corso & barra salto rapido */
+        .course-hero {
+            background-color: #ffffff;
+            border: 1px solid #e4e4e7;
+            border-radius: 12px;
+            padding: 2rem 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .course-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+        .meta-pill {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #52525b;
+            background-color: #f4f4f5;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            border: 1px solid #e4e4e7;
+        }
+        .meta-pill.dark {
+            background-color: #18181b;
+            color: #ffffff;
+            border-color: #18181b;
+        }
+        .quick-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid #f4f4f5;
+        }
+        .quick-nav a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #27272a;
+            text-decoration: none;
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            background-color: #fafafa;
+            border: 1px solid #e4e4e7;
+            transition: all 0.2s ease;
+        }
+        .quick-nav a:hover {
+            background-color: #18181b;
+            color: #ffffff;
+            border-color: #18181b;
+        }
+
+        /* Card Lezione (evolve .project-card) */
+        .lesson-card {
+            background-color: #ffffff;
+            border: 1px solid #e4e4e7;
+            border-radius: 12px;
+            padding: 2.25rem 2.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .lesson-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 1px solid #f4f4f5;
+            padding-bottom: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+        .lesson-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #ffffff;
+            background-color: #18181b;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            margin-bottom: 0.6rem;
+        }
+        .lesson-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #18181b;
+            margin: 0;
+        }
+        .lesson-tag {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #71717a;
+            background-color: #f4f4f5;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+        }
+        .lesson-summary {
+            color: #52525b;
+            line-height: 1.6;
+            font-size: 0.98rem;
+            margin: 0 0 1.75rem 0;
+        }
+
+        /* Griglia Risorse (Slide / Canvas / Extra) */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+        .resource-tile {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.95rem 1.1rem;
+            background-color: #fafafa;
+            border: 1px solid #e4e4e7;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #18181b;
+            transition: all 0.2s ease;
+        }
+        .resource-tile:hover {
+            background-color: #ffffff;
+            border-color: #18181b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .resource-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background-color: #f4f4f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #18181b;
+        }
+        .resource-tile:hover .resource-icon {
+            background-color: #18181b;
+            color: #ffffff;
+        }
+        .resource-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .resource-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #71717a;
+            font-weight: 600;
+        }
+        .resource-name {
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: #18181b;
+            margin-top: 0.1rem;
+        }
+
+        /* Mini-preview Canvas opzionale (usa il tuo lightbox) */
+        .canvas-preview-strip {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.85rem 1rem;
+            background-color: #fafafa;
+            border: 1px dashed #d4d4d8;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+        .canvas-preview-strip img {
+            width: 84px;
+            height: 54px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #e4e4e7;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .canvas-preview-strip img:hover {
+            transform: scale(1.04);
+        }
+
+        /* Prompt Lab richiudibile con copia in 1 clic */
+        .prompt-drawer {
+            border: 1px solid #e4e4e7;
+            border-radius: 10px;
+            background-color: #fafafa;
+            overflow: hidden;
+        }
+        .prompt-drawer summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 0.95rem 1.2rem;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: #18181b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background-color 0.2s ease;
+        }
+        .prompt-drawer summary::-webkit-details-marker {
+            display: none;
+        }
+        .prompt-drawer summary:hover {
+            background-color: #f4f4f5;
+        }
+        .prompt-drawer[open] summary {
+            border-bottom: 1px solid #e4e4e7;
+            background-color: #f4f4f5;
+        }
+        .prompt-chevron {
+            transition: transform 0.2s ease;
+            color: #71717a;
+        }
+        .prompt-drawer[open] .prompt-chevron {
+            transform: rotate(180deg);
+        }
+        .prompt-body {
+            padding: 1.2rem;
+            background-color: #18181b;
+            color: #e4e4e7;
+        }
+        .prompt-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            font-size: 0.78rem;
+            color: #a1a1aa;
+        }
+        .copy-btn {
+            background-color: #27272a;
+            color: #ffffff;
+            border: 1px solid #3f3f46;
+            padding: 0.35rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .copy-btn:hover {
+            background-color: #3f3f46;
+        }
+        .copy-btn.copied {
+            background-color: #166534;
+            border-color: #166534;
+            color: #ffffff;
+        }
+        .prompt-code {
+            margin: 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            line-height: 1.65;
+            white-space: pre-wrap;
+            color: #f4f4f5;
+        }
+
+        /* Sezione Bibliografia compatta */
+        .biblio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+            margin-top: 1.25rem;
+        }
+        .biblio-box {
+            padding: 1.25rem;
+            border: 1px solid #e4e4e7;
+            border-radius: 10px;
+            background-color: #fafafa;
+        }
+
+        @media (max-width: 768px) {
+            .course-hero, .lesson-card {
+                padding: 1.5rem;
+            }
+            .biblio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SEZIONE INTRODUTTIVA / PROFILO (coerente col resto del sito) -->
+    <section class="unlock-section">
+        <div class="container">
+            <div class="unlock-content" style="text-align: center;">
+                <img src="static/az.jpg" alt="Alessandro Zonin" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 1.2rem auto; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+
+                <h2>Alessandro Zonin</h2>
+                <p style="font-weight: 500; color: #71717a; margin-bottom: 1.2rem;">Adjunct Professor | Senior Marketing Leader | Social Network Analysis & Generative AI</p>
+
+                <!-- Navigazione sito (Academy attiva) -->
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 1.8rem;">
+                    <a href="index.html" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #f4f4f5; color: #52525b; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; border: 1px solid #e4e4e7;">Alessandro Zonin</a>
+                    <a href="index.html#nodiux" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #f4f4f5; color: #52525b; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; border: 1px solid #e4e4e7;">Nodiux</a>
+                    <a href="index.html#threadminer" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #f4f4f5; color: #52525b; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; border: 1px solid #e4e4e7;">Threadminer</a>
+                    <a href="index.html#academy" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #18181b; color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; border: 1px solid #18181b;">Academy</a>
+                    <a href="publications.html" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #f4f4f5; color: #52525b; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; border: 1px solid #e4e4e7;">Publications</a>
+                    <a href="events.html" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #f4f4f5; color: #52525b; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; border: 1px solid #e4e4e7;">Events</a>
+                    <a href="projects.html" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #f4f4f5; color: #52525b; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; border: 1px solid #e4e4e7;">Projects</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENUTO PRINCIPALE: HUB DEL CORSO -->
+    <main style="padding: 3.5rem 0 4.5rem 0; background-color: #fafafa; min-height: 60vh;">
+        <div class="container" style="max-width: 900px; margin: 0 auto; padding: 0 1.5rem;">
+
+            <!-- SCHEDA INTRODUTTIVA DEL CORSO -->
+            <section class="course-hero">
+                <div class="course-meta">
+                    <span class="meta-pill dark">Università degli Studi di Brescia</span>
+                    <span class="meta-pill">LM Marketing per il Made in Italy (MaMI) · Mantova</span>
+                    <span class="meta-pill">20 ore · 2 CFU</span>
+                </div>
+
+                <h1 style="font-size: 1.85rem; font-weight: 600; color: #18181b; margin: 0 0 0.75rem 0; line-height: 1.25;">
+                    Laboratorio di Marketing Plan e Generative AI
+                </h1>
+                <p style="color: #52525b; line-height: 1.6; margin: 0; font-size: 1rem;">
+                    Spazio di lavoro del corso: qui trovi slide, canvas operativi da compilare in aula e i prompt pronti da copiare e adattare al tuo project work. La pagina viene aggiornata progressivamente lezione dopo lezione.
+                </p>
+
+                <!-- Salto rapido alle lezioni -->
+                <nav class="quick-nav" aria-label="Indice delle lezioni">
+                    <a href="#lezione-1">01 · Intro & Design Thinking</a>
+                    <a href="#lezione-2">02 · Audit & Target</a>
+                    <a href="#lezione-3">03 · Strategia & Piano</a>
+                    <a href="#bibliografia">Testi & Contatti</a>
+                </nav>
+            </section>
+
+            <!-- ELENCO LEZIONI -->
+            <div style="display: flex; flex-direction: column; gap: 2.5rem;">
+
+                <!-- ================= LEZIONE 1 ================= -->
+                <article id="lezione-1" class="lesson-card">
+                    <div class="lesson-header">
+                        <div>
+                            <span class="lesson-badge">Lezione 01</span>
+                            <h2 class="lesson-title">Ripensare il Marketing Plan: Design Thinking e Generative AI</h2>
+                        </div>
+                        <span class="lesson-tag">Fondamenti & Metodo</span>
+                    </div>
+
+                    <p class="lesson-summary">
+                        Come cambia la struttura del piano di marketing quando l'AI affianca analisi e generazione di ipotesi, lasciando al metodo progettuale (Design Thinking) la guida strategica. Presentazione del brief di laboratorio.
+                    </p>
+
+                    <!-- Griglia Materiali -->
+                    <div class="resource-grid">
+                        <a href="static/unibs/lezione01-slide.pdf" download class="resource-tile">
+                            <div class="resource-icon">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+                            </div>
+                            <div class="resource-info">
+                                <span class="resource-label">Slide · PDF</span>
+                                <span class="resource-name">Deck Lezione 01</span>
+                            </div>
+                        </a>
+
+                        <a href="static/unibs/canvas01-problem-framing.pdf" download class="resource-tile">
+                            <div class="resource-icon">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                            </div>
+                            <div class="resource-info">
+                                <span class="resource-label">Canvas · PDF</span>
+                                <span class="resource-name">Problem Framing Canvas</span>
+                            </div>
+                        </a>
+
+                        <a href="static/unibs/brief-project-work.pdf" download class="resource-tile">
+                            <div class="resource-icon">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                            </div>
+                            <div class="resource-info">
+                                <span class="resource-label">Laboratorio</span>
+                                <span class="resource-name">Brief & Regole d'Esame</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Mini-anteprima Canvas opzionale (commentala se non hai ancora l'immagine) -->
+                    <!--
+                    <div class="canvas-preview-strip">
+                        <img src="static/unibs/canvas01-preview.png" alt="Anteprima Problem Framing Canvas" class="zoomable">
+                        <div style="font-size: 0.85rem; color: #52525b;">
+                            <strong style="color: #18181b;">Anteprima Canvas:</strong> clicca sull'immagine per ingrandirla a schermo intero prima di scaricare il PDF stampabile.
+                        </div>
+                    </div>
+                    -->
+
+                    <!-- Prompt Lab richiudibile -->
+                    <details class="prompt-drawer">
+                        <summary>
+                            <span>Prompt Lab · Stress-test del Brief Aziendale</span>
+                            <svg class="prompt-chevron" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                        </summary>
+                        <div class="prompt-body">
+                            <div class="prompt-toolbar">
+                                <span>Sostituisci i campi tra [parentesi quadre]</span>
+                                <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copia prompt</button>
+                            </div>
+<pre class="prompt-code">Agisci come un senior marketing strategist specializzato in brand Made in Italy.
+Ti descrivo il nostro caso studio: [INSERISCI NOME BRAND, PRODOTTO E MERCATO].
+Prima di proporre soluzioni, fammi 5 domande critiche per far emergere:
+1) assunzioni non verificate sul cliente target;
+2) possibili colli di bottiglia nel posizionamento attuale;
+3) segnali di mercato che rischiamo di ignorare.
+Tono diretto, concreto, senza formule generiche.</pre>
+                        </div>
+                    </details>
+                </article>
+
+                <!-- ================= LEZIONE 2 ================= -->
+                <article id="lezione-2" class="lesson-card">
+                    <div class="lesson-header">
+                        <div>
+                            <span class="lesson-badge">Lezione 02</span>
+                            <h2 class="lesson-title">Marketing Audit, Ascolto e Costruzione delle Personas</h2>
+                        </div>
+                        <span class="lesson-tag">Analisi & Empatia</span>
+                    </div>
+
+                    <p class="lesson-summary">
+                        Dall'analisi SWOT tradizionale all'ascolto dei segnali reali di mercato. Come usare la Generative AI per sintetizzare desk research, mappare i bisogni latenti e costruire personas credibili (evitando stereotipi).
+                    </p>
+
+                    <div class="resource-grid">
+                        <a href="static/unibs/lezione02-slide.pdf" download class="resource-tile">
+                            <div class="resource-icon">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+                            </div>
+                            <div class="resource-info">
+                                <span class="resource-label">Slide · PDF</span>
+                                <span class="resource-name">Deck Lezione 02</span>
+                            </div>
+                        </a>
+
+                        <a href="static/unibs/canvas02-empathy-swot.pdf" download class="resource-tile">
+                            <div class="resource-icon">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                            </div>
+                            <div class="resource-info">
+                                <span class="resource-label">Canvas · PDF</span>
+                                <span class="resource-name">Empathy & Audit Canvas</span>
+                            </div>
+                        </a>
+
+                        <a href="static/unibs/lezione02-dataset-esempio.csv" download class="resource-tile">
+                            <div class="resource-icon">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                            </div>
+                            <div class="resource-info">
+                                <span class="resource-label">Dataset · CSV</span>
+                                <span class="resource-name">Recensioni & Conversazioni</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <details class="prompt-drawer">
+                        <summary>
+                            <span>Prompt Lab · Estrazione Pain Points & Proto-Personas</span>
+                            <svg class="prompt-chevron" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                        </summary>
+                        <div class="prompt-body">
+                            <div class="prompt-toolbar">
+                                <span>Allega o incolla i testi/recensioni raccolti</span>
+                                <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copia prompt</button>
+                            </div>
+<pre class="prompt-code">Analizza le recensioni / conversazioni allegate relative a [SETTORE O PRODOTTO].
+Organizza l'output in una tabella con 4 colonne:
+- Bisogno espresso o latente (Job to be Done)
+- Frizione principale / Obiezione
+- Linguaggio reale usato dai clienti (citazione esatta)
+- Opportunità per il Marketing Plan
+Evita di inventare dati non presenti nel testo fornito.</pre>
+                        </div>
+                    </details>
+                </article>
+
+                <!-- ================= LEZIONE 3 ================= -->
+                <article id="lezione-3" class="lesson-card">
+                    <div class="lesson-header">
+                        <div>
+                            <span class="lesson-badge">Lezione 03</span>
+                            <h2 class="lesson-title">Obiettivi, Posizionamento e Piano Operativo</h2>
+                        </div>
+                        <span class="lesson-tag">Strategia & Execution</span>
+                    </div>
+
+                    <p class="lesson-summary">
+                        Tradurre gli insight in obiettivi misurabili (SMART), leve del marketing mix e cronoprogramma realistico. Come usare l'AI come sparring partner per verificare la coerenza tra strategia, budget e KPI.
+                    </p>
+
+                    <div class="resource-grid">
+                        <a href="static/unibs/lezione03-slide.pdf" download class="resource-tile">
+                            <div class="resource-icon">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+                            </div>
+                            <div class="resource-info">
+                                <span class="resource-label">Slide · PDF</span>
+                                <span class="resource-name">Deck Lezione 03</span>
+                            </div>
+                        </a>
+
+                        <a href="static/unibs/canvas03-marketing-plan.pdf" download class="resource-tile">
+                            <div class="resource-icon">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                            </div>
+                            <div class="resource-info">
+                                <span class="resource-label">Canvas · PDF</span>
+                                <span class="resource-name">One-Page Marketing Plan</span>
+                            </div>
+                        </a>
+
+                        <a href="static/unibs/template-kpi-budget.xlsx" download class="resource-tile">
+                            <div class="resource-icon">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                            </div>
+                            <div class="resource-info">
+                                <span class="resource-label">Template · XLSX</span>
+                                <span class="resource-name">Griglia KPI & Azioni</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <details class="prompt-drawer">
+                        <summary>
+                            <span>Prompt Lab · Avvocato del Diavolo sul Piano Operativo</span>
+                            <svg class="prompt-chevron" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                        </summary>
+                        <div class="prompt-body">
+                            <div class="prompt-toolbar">
+                                <span>Usalo prima della presentazione finale</span>
+                                <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copia prompt</button>
+                            </div>
+<pre class="prompt-code">Impersona il CFO dell'azienda [NOME AZIENDA].
+Ho preparato questa sintesi di Marketing Plan: [INCOLLA OBIETTIVI, LEVE E AZIONI].
+Individua i 3 punti più deboli del piano in termini di:
+1) coerenza tra target e canali scelti;
+2) realismo dei KPI rispetto alle risorse;
+3) rischi di esecuzione nei primi 90 giorni.
+Per ogni criticità, suggerisci una correzione concreta.</pre>
+                        </div>
+                    </details>
+                </article>
+
+                <!-- ================= BIBLIOGRAFIA & INFO ================= -->
+                <article id="bibliografia" class="lesson-card">
+                    <div class="lesson-header" style="margin-bottom: 1rem;">
+                        <div>
+                            <span class="lesson-badge" style="background-color: #52525b;">Riferimenti</span>
+                            <h2 class="lesson-title">Testi del Corso & Contatti</h2>
+                        </div>
+                    </div>
+
+                    <div class="biblio-grid">
+                        <div class="biblio-box">
+                            <span class="meta-pill dark" style="margin-bottom: 0.6rem; display: inline-block;">Obbligatorio</span>
+                            <p style="margin: 0.4rem 0 0 0; font-size: 0.95rem; color: #18181b; font-weight: 600;">Scrivere un piano di marketing</p>
+                            <p style="margin: 0.25rem 0 0 0; font-size: 0.88rem; color: #52525b;">John Westwood · Apogeo (2022)</p>
+                        </div>
+
+                        <div class="biblio-box">
+                            <span class="meta-pill" style="margin-bottom: 0.6rem; display: inline-block;">Facoltativo · Approfondimento</span>
+                            <p style="margin: 0.4rem 0 0 0; font-size: 0.95rem; color: #18181b; font-weight: 600;">Marketing</p>
+                            <p style="margin: 0.25rem 0 0 0; font-size: 0.88rem; color: #52525b;">Kerin, Hartley, Rudelius, Pellegrini · McGraw-Hill (2026) — Capp. 1, 2, 3</p>
+                        </div>
+                    </div>
+
+                    <p style="font-size: 0.9rem; color: #71717a; border-left: 3px solid #e4e4e7; padding-left: 1rem; margin: 1.5rem 0 0 0;">
+                        <strong>Ricevimento & domande sul project work:</strong> scrivimi via email a <a href="mailto:alezonin70@gmail.com" style="color: #0056b3; text-decoration: underline;">alezonin70@gmail.com</a> indicando <em>[UniBS MaMI]</em> nell'oggetto.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER (identico al resto del sito) -->
+    <footer class="site-footer">
+        <div class="container" style="text-align: center; padding: 3rem 0;">
+            <div class="social-icons" style="margin-bottom: 1.5rem; display: flex; justify-content: center; align-items: center; gap: 1.5rem;">
+                <a href="mailto:alezonin70@gmail.com" aria-label="Email" style="display: flex;">
+                    <svg class="icon" width="22" height="22" style="fill: #71717a;"><use xlink:href="static/icons.svg#email"></use></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/zonin/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style="display: flex;">
+                    <svg class="icon" width="22" height="22" style="fill: #71717a;"><use xlink:href="static/icons.svg#linkedin"></use></svg>
+                </a>
+                <a href="https://bsky.app/profile/alezonin.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Bluesky" style="display: flex;">
+                    <svg class="icon" width="22" height="22" style="fill: #71717a;"><use xlink:href="static/icons.svg#bluesky"></use></svg>
+                </a>
+                <a href="https://alessandrozonin.substack.com" target="_blank" rel="noopener noreferrer" aria-label="Substack" style="display: flex;">
+                    <svg class="icon" width="22" height="22" style="fill: #71717a;"><use xlink:href="static/icons.svg#substack"></use></svg>
+                </a>
+            </div>
+            <p class="copyright" style="margin: 0; color: #8a8a8a; font-size: 0.9rem;">Alessandro Zonin. Making sense of the social web.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal (per eventuali anteprime Canvas) -->
+    <div id="lightbox" class="lightbox-modal">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <script>
+    // 1. Copia Prompt negli appunti
+    function copyPrompt(button) {
+        const promptText = button.closest('.prompt-body').querySelector('.prompt-code').innerText;
+        navigator.clipboard.writeText(promptText).then(() => {
+            const original = button.innerText;
+            button.innerText = 'Copiato!';
+            button.classList.add('copied');
+            setTimeout(() => {
+                button.innerText = original;
+                button.classList.remove('copied');
+            }, 1800);
+        });
+    }
+
+    // 2. Lightbox (identico a projects.html)
+    const modal = document.getElementById("lightbox");
+    const modalImg = document.getElementById("lightbox-img");
+    const chiudi = document.querySelector(".lightbox-close");
+    const immagini = document.querySelectorAll(".zoomable");
+
+    immagini.forEach(img => {
+        img.addEventListener("click", function() {
+            modal.style.display = "flex";
+            modalImg.src = this.src;
+        });
+    });
+
+    chiudi.addEventListener("click", () => modal.style.display = "none");
+    modal.addEventListener("click", (e) => {
+        if (e.target !== modalImg) modal.style.display = "none";
+    });
+    </script>
+
+</body>
+</html>
