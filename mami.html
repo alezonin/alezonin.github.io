@@ -1,4 +1,4 @@
-<!-- ALESSANDRO - HUB STUDENTI UNIBS (Laboratorio di Marketing Plan e Generative AI)  -->
+<!-- ALESSANDRO - PAGINA CORSO UNIBS (MaMI) -->
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -8,16 +8,22 @@
     <link rel="apple-touch-icon" href="static/favicon-32x32.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Laboratorio di Marketing Plan e Generative AI - UniBS | Alessandro Zonin</title>
+    <title>Laboratorio di Marketing Plan e Generative AI (MaMI) - Alessandro Zonin</title>
 
-    <meta name="description" content="Materiali, canvas operativi e prompt per il Laboratorio di Marketing Plan e Generative AI - Università degli Studi di Brescia (MaMI, Mantova).">
+    <meta name="description" content="Materiali, canvas operativi e prompt per il Laboratorio di Marketing Plan e Generative AI - Università degli Studi di Brescia (MaMI).">
+    <meta name="keywords" content="Alessandro Zonin, UniBS, MaMI, marketing plan, generative AI, design thinking">
     <meta name="author" content="Alessandro Zonin">
     <!-- Togli questa riga se vuoi che la pagina venga indicizzata su Google -->
     <meta name="robots" content="noindex, nofollow">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta property="og:title" content="Laboratorio di Marketing Plan e Generative AI - Alessandro Zonin">
+    <meta property="og:description" content="Materiali, canvas operativi e prompt del corso MaMI - Università degli Studi di Brescia.">
+    <meta property="og:image" content="static/az.jpg">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Inter:wght=300;400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/landing.css">
 
@@ -26,22 +32,22 @@
             scroll-behavior: smooth;
         }
 
-        /* Intestazione corso & barra salto rapido */
-        .course-hero {
+        /* Tutto isolato dentro .mami-hub per non toccare header e footer */
+        .mami-hub .course-hero {
             background-color: #ffffff;
             border: 1px solid #e4e4e7;
             border-radius: 12px;
-            padding: 2rem 2.5rem;
+            padding: 2.25rem 2.5rem;
             margin-bottom: 2.5rem;
             box-shadow: 0 4px 6px rgba(0,0,0,0.02);
         }
-        .course-meta {
+        .mami-hub .course-meta {
             display: flex;
             flex-wrap: wrap;
             gap: 0.6rem;
             margin-bottom: 1rem;
         }
-        .meta-pill {
+        .mami-hub .meta-pill {
             font-size: 0.8rem;
             font-weight: 500;
             color: #52525b;
@@ -50,12 +56,12 @@
             border-radius: 20px;
             border: 1px solid #e4e4e7;
         }
-        .meta-pill.dark {
+        .mami-hub .meta-pill.dark {
             background-color: #18181b;
             color: #ffffff;
             border-color: #18181b;
         }
-        .quick-nav {
+        .mami-hub .quick-nav {
             display: flex;
             flex-wrap: wrap;
             gap: 0.6rem;
@@ -63,7 +69,7 @@
             padding-top: 1.25rem;
             border-top: 1px solid #f4f4f5;
         }
-        .quick-nav a {
+        .mami-hub .quick-nav a {
             font-size: 0.85rem;
             font-weight: 500;
             color: #27272a;
@@ -74,21 +80,21 @@
             border: 1px solid #e4e4e7;
             transition: all 0.2s ease;
         }
-        .quick-nav a:hover {
+        .mami-hub .quick-nav a:hover {
             background-color: #18181b;
             color: #ffffff;
             border-color: #18181b;
         }
 
-        /* Card Lezione (evolve .project-card) */
-        .lesson-card {
+        /* Card Lezione */
+        .mami-hub .lesson-card {
             background-color: #ffffff;
             border: 1px solid #e4e4e7;
             border-radius: 12px;
             padding: 2.25rem 2.5rem;
             box-shadow: 0 4px 6px rgba(0,0,0,0.02);
         }
-        .lesson-header {
+        .mami-hub .lesson-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
@@ -98,7 +104,7 @@
             padding-bottom: 1.25rem;
             margin-bottom: 1.5rem;
         }
-        .lesson-badge {
+        .mami-hub .lesson-badge {
             display: inline-block;
             font-size: 0.78rem;
             font-weight: 600;
@@ -110,13 +116,13 @@
             border-radius: 6px;
             margin-bottom: 0.6rem;
         }
-        .lesson-title {
+        .mami-hub .lesson-title {
             font-size: 1.4rem;
             font-weight: 600;
             color: #18181b;
             margin: 0;
         }
-        .lesson-tag {
+        .mami-hub .lesson-tag {
             font-size: 0.85rem;
             font-weight: 500;
             color: #71717a;
@@ -124,21 +130,21 @@
             padding: 0.3rem 0.8rem;
             border-radius: 20px;
         }
-        .lesson-summary {
+        .mami-hub .lesson-summary {
             color: #52525b;
             line-height: 1.6;
-            font-size: 0.98rem;
+            font-size: 1rem;
             margin: 0 0 1.75rem 0;
         }
 
         /* Griglia Risorse (Slide / Canvas / Extra) */
-        .resource-grid {
+        .mami-hub .resource-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 0.9rem;
             margin-bottom: 1.5rem;
         }
-        .resource-tile {
+        .mami-hub .resource-tile {
             display: flex;
             align-items: center;
             gap: 0.85rem;
@@ -150,13 +156,13 @@
             color: #18181b;
             transition: all 0.2s ease;
         }
-        .resource-tile:hover {
+        .mami-hub .resource-tile:hover {
             background-color: #ffffff;
             border-color: #18181b;
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(0,0,0,0.05);
         }
-        .resource-icon {
+        .mami-hub .resource-icon {
             width: 36px;
             height: 36px;
             border-radius: 8px;
@@ -166,31 +172,32 @@
             justify-content: center;
             flex-shrink: 0;
             color: #18181b;
+            transition: all 0.2s ease;
         }
-        .resource-tile:hover .resource-icon {
+        .mami-hub .resource-tile:hover .resource-icon {
             background-color: #18181b;
             color: #ffffff;
         }
-        .resource-info {
+        .mami-hub .resource-info {
             display: flex;
             flex-direction: column;
         }
-        .resource-label {
+        .mami-hub .resource-label {
             font-size: 0.72rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: #71717a;
             font-weight: 600;
         }
-        .resource-name {
+        .mami-hub .resource-name {
             font-size: 0.92rem;
             font-weight: 500;
             color: #18181b;
             margin-top: 0.1rem;
         }
 
-        /* Mini-preview Canvas opzionale (usa il tuo lightbox) */
-        .canvas-preview-strip {
+        /* Mini-preview Canvas opzionale (usa il Lightbox) */
+        .mami-hub .canvas-preview-strip {
             display: flex;
             align-items: center;
             gap: 1rem;
@@ -200,7 +207,7 @@
             border-radius: 10px;
             margin-bottom: 1.5rem;
         }
-        .canvas-preview-strip img {
+        .mami-hub .canvas-preview-strip img {
             width: 84px;
             height: 54px;
             object-fit: cover;
@@ -209,18 +216,18 @@
             cursor: pointer;
             transition: transform 0.2s ease;
         }
-        .canvas-preview-strip img:hover {
+        .mami-hub .canvas-preview-strip img:hover {
             transform: scale(1.04);
         }
 
         /* Prompt Lab richiudibile con copia in 1 clic */
-        .prompt-drawer {
+        .mami-hub .prompt-drawer {
             border: 1px solid #e4e4e7;
             border-radius: 10px;
             background-color: #fafafa;
             overflow: hidden;
         }
-        .prompt-drawer summary {
+        .mami-hub .prompt-drawer summary {
             list-style: none;
             cursor: pointer;
             padding: 0.95rem 1.2rem;
@@ -233,37 +240,40 @@
             user-select: none;
             transition: background-color 0.2s ease;
         }
-        .prompt-drawer summary::-webkit-details-marker {
+        .mami-hub .prompt-drawer summary::-webkit-details-marker {
             display: none;
         }
-        .prompt-drawer summary:hover {
+        .mami-hub .prompt-drawer summary:hover {
             background-color: #f4f4f5;
         }
-        .prompt-drawer[open] summary {
+        .mami-hub .prompt-drawer[open] summary {
             border-bottom: 1px solid #e4e4e7;
             background-color: #f4f4f5;
         }
-        .prompt-chevron {
+        .mami-hub .prompt-chevron {
             transition: transform 0.2s ease;
             color: #71717a;
+            flex-shrink: 0;
         }
-        .prompt-drawer[open] .prompt-chevron {
+        .mami-hub .prompt-drawer[open] .prompt-chevron {
             transform: rotate(180deg);
         }
-        .prompt-body {
+        .mami-hub .prompt-body {
             padding: 1.2rem;
             background-color: #18181b;
             color: #e4e4e7;
         }
-        .prompt-toolbar {
+        .mami-hub .prompt-toolbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
             margin-bottom: 0.8rem;
             font-size: 0.78rem;
             color: #a1a1aa;
         }
-        .copy-btn {
+        .mami-hub .copy-btn {
             background-color: #27272a;
             color: #ffffff;
             border: 1px solid #3f3f46;
@@ -274,75 +284,102 @@
             cursor: pointer;
             transition: all 0.2s ease;
         }
-        .copy-btn:hover {
+        .mami-hub .copy-btn:hover {
             background-color: #3f3f46;
         }
-        .copy-btn.copied {
+        .mami-hub .copy-btn.copied {
             background-color: #166534;
             border-color: #166534;
             color: #ffffff;
         }
-        .prompt-code {
+        .mami-hub .prompt-code {
             margin: 0;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             font-size: 0.85rem;
             line-height: 1.65;
             white-space: pre-wrap;
             color: #f4f4f5;
         }
 
-        /* Sezione Bibliografia compatta */
-        .biblio-grid {
+        /* Bibliografia compatta */
+        .mami-hub .biblio-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 1.25rem;
             margin-top: 1.25rem;
         }
-        .biblio-box {
+        .mami-hub .biblio-box {
             padding: 1.25rem;
             border: 1px solid #e4e4e7;
             border-radius: 10px;
             background-color: #fafafa;
         }
 
+        /* Fix mobile isolato solo dentro .mami-hub */
         @media (max-width: 768px) {
-            .course-hero, .lesson-card {
+            .mami-hub .course-hero,
+            .mami-hub .lesson-card {
                 padding: 1.5rem;
             }
-            .biblio-grid {
+            .mami-hub .biblio-grid {
                 grid-template-columns: 1fr;
+            }
+            .mami-hub h1,
+            .mami-hub h2,
+            .mami-hub p {
+                text-align: left !important;
+            }
+            .mami-hub h1 {
+                font-size: 1.5rem !important;
+            }
+            .mami-hub .lesson-title {
+                font-size: 1.25rem !important;
             }
         }
     </style>
+
 </head>
 
 <body>
 
-    <!-- SEZIONE INTRODUTTIVA / PROFILO (coerente col resto del sito) -->
+    <!-- SEZIONE INTRODUTTIVA / PROFILO (identica a projects.html) -->
     <section class="unlock-section">
         <div class="container">
             <div class="unlock-content" style="text-align: center;">
-                <img src="static/az.jpg" alt="Alessandro Zonin" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 1.2rem auto; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                <img src="static/az.jpg" alt="Alessandro Zonin" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 1.5rem auto; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
 
                 <h2>Alessandro Zonin</h2>
-                <p style="font-weight: 500; color: #71717a; margin-bottom: 1.2rem;">Adjunct Professor | Senior Marketing Leader | Social Network Analysis & Generative AI</p>
+                <p style="font-weight: 500; color: #71717a; margin-bottom: 1.5rem;">Senior Marketing Leader | CMO & Cofounder | Adjunct Professor | TEDx speaker</p>
 
-                <!-- Navigazione sito (Academy attiva) -->
-                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 1.8rem;">
-                    <a href="index.html" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #f4f4f5; color: #52525b; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; border: 1px solid #e4e4e7;">Alessandro Zonin</a>
-                    <a href="index.html#nodiux" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #f4f4f5; color: #52525b; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; border: 1px solid #e4e4e7;">Nodiux</a>
-                    <a href="index.html#threadminer" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #f4f4f5; color: #52525b; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; border: 1px solid #e4e4e7;">Threadminer</a>
-                    <a href="index.html#academy" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #18181b; color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; border: 1px solid #18181b;">Academy</a>
-                    <a href="publications.html" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #f4f4f5; color: #52525b; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; border: 1px solid #e4e4e7;">Publications</a>
-                    <a href="events.html" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #f4f4f5; color: #52525b; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; border: 1px solid #e4e4e7;">Events</a>
-                    <a href="projects.html" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #f4f4f5; color: #52525b; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; border: 1px solid #e4e4e7;">Projects</a>
+                <p>Trained as a sociologist, I have a decade of experience in various roles in marketing and communications. University adjunct professor, speaker, and presenter at various events and courses in Italy and abroad, with several publications in manuals, volumes, and conference proceedings.</p>
+                <p>I actively collaborate with universities, associations, and research institutions on topics such as Social Network Analysis, content marketing, and digital journalism.</p>
+
+                <!-- Bottoni Navigazione (MaMI Attiva) -->
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 2.5rem;">
+                    <a href="index.html" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #f4f4f5; color: #52525b; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; transition: all 0.2s ease; border: 1px solid #e4e4e7;" onmouseover="this.style.backgroundColor='#e4e4e7'; this.style.color='#18181b';" onmouseout="this.style.backgroundColor='#f4f4f5'; this.style.color='#52525b';">Alessandro Zonin</a>
+
+                    <a href="index.html#nodiux" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #f4f4f5; color: #52525b; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; transition: all 0.2s ease; border: 1px solid #e4e4e7;" onmouseover="this.style.backgroundColor='#e4e4e7'; this.style.color='#18181b';" onmouseout="this.style.backgroundColor='#f4f4f5'; this.style.color='#52525b';">Nodiux</a>
+
+                    <a href="index.html#threadminer" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #f4f4f5; color: #52525b; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; transition: all 0.2s ease; border: 1px solid #e4e4e7;" onmouseover="this.style.backgroundColor='#e4e4e7'; this.style.color='#18181b';" onmouseout="this.style.backgroundColor='#f4f4f5'; this.style.color='#52525b';">Threadminer</a>
+
+                    <a href="index.html#academy" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #f4f4f5; color: #52525b; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; transition: all 0.2s ease; border: 1px solid #e4e4e7;" onmouseover="this.style.backgroundColor='#e4e4e7'; this.style.color='#18181b';" onmouseout="this.style.backgroundColor='#f4f4f5'; this.style.color='#52525b';">Academy</a>
+
+                    <a href="publications.html" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #f4f4f5; color: #52525b; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; transition: all 0.2s ease; border: 1px solid #e4e4e7;" onmouseover="this.style.backgroundColor='#e4e4e7'; this.style.color='#18181b';" onmouseout="this.style.backgroundColor='#f4f4f5'; this.style.color='#52525b';">Publications</a>
+
+                    <a href="events.html" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #f4f4f5; color: #52525b; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; transition: all 0.2s ease; border: 1px solid #e4e4e7;" onmouseover="this.style.backgroundColor='#e4e4e7'; this.style.color='#18181b';" onmouseout="this.style.backgroundColor='#f4f4f5'; this.style.color='#52525b';">Events</a>
+
+                    <a href="projects.html" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #f4f4f5; color: #52525b; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; transition: all 0.2s ease; border: 1px solid #e4e4e7;" onmouseover="this.style.backgroundColor='#e4e4e7'; this.style.color='#18181b';" onmouseout="this.style.backgroundColor='#f4f4f5'; this.style.color='#52525b';">Projects</a>
+
+                    <!-- MaMI Attiva -->
+                    <a href="mami.html" style="display: inline-block; padding: 0.6rem 1.4rem; background-color: #18181b; color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 50px; border: 1px solid #18181b;">MaMI</a>
                 </div>
+
             </div>
         </div>
     </section>
 
-    <!-- CONTENUTO PRINCIPALE: HUB DEL CORSO -->
-    <main style="padding: 3.5rem 0 4.5rem 0; background-color: #fafafa; min-height: 60vh;">
+    <!-- SEZIONE CENTRALE: HUB DEL CORSO -->
+    <main class="mami-hub" style="padding: 4rem 0; background-color: #fafafa; min-height: 50vh;">
         <div class="container" style="max-width: 900px; margin: 0 auto; padding: 0 1.5rem;">
 
             <!-- SCHEDA INTRODUTTIVA DEL CORSO -->
@@ -370,7 +407,7 @@
             </section>
 
             <!-- ELENCO LEZIONI -->
-            <div style="display: flex; flex-direction: column; gap: 2.5rem;">
+            <div style="display: flex; flex-direction: column; gap: 3rem;">
 
                 <!-- ================= LEZIONE 1 ================= -->
                 <article id="lezione-1" class="lesson-card">
@@ -386,9 +423,8 @@
                         Come cambia la struttura del piano di marketing quando l'AI affianca analisi e generazione di ipotesi, lasciando al metodo progettuale (Design Thinking) la guida strategica. Presentazione del brief di laboratorio.
                     </p>
 
-                    <!-- Griglia Materiali -->
                     <div class="resource-grid">
-                        <a href="static/unibs/lezione01-slide.pdf" download class="resource-tile">
+                        <a href="static/mami/lezione01-slide.pdf" download class="resource-tile">
                             <div class="resource-icon">
                                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
                             </div>
@@ -398,7 +434,7 @@
                             </div>
                         </a>
 
-                        <a href="static/unibs/canvas01-problem-framing.pdf" download class="resource-tile">
+                        <a href="static/mami/canvas01-problem-framing.pdf" download class="resource-tile">
                             <div class="resource-icon">
                                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
                             </div>
@@ -408,7 +444,7 @@
                             </div>
                         </a>
 
-                        <a href="static/unibs/brief-project-work.pdf" download class="resource-tile">
+                        <a href="static/mami/brief-project-work.pdf" download class="resource-tile">
                             <div class="resource-icon">
                                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                             </div>
@@ -419,17 +455,16 @@
                         </a>
                     </div>
 
-                    <!-- Mini-anteprima Canvas opzionale (commentala se non hai ancora l'immagine) -->
+                    <!-- Mini-anteprima Canvas opzionale (togli il commento quando hai l'immagine) -->
                     <!--
                     <div class="canvas-preview-strip">
-                        <img src="static/unibs/canvas01-preview.png" alt="Anteprima Problem Framing Canvas" class="zoomable">
+                        <img src="static/mami/canvas01-preview.png" alt="Anteprima Problem Framing Canvas" class="zoomable">
                         <div style="font-size: 0.85rem; color: #52525b;">
                             <strong style="color: #18181b;">Anteprima Canvas:</strong> clicca sull'immagine per ingrandirla a schermo intero prima di scaricare il PDF stampabile.
                         </div>
                     </div>
                     -->
 
-                    <!-- Prompt Lab richiudibile -->
                     <details class="prompt-drawer">
                         <summary>
                             <span>Prompt Lab · Stress-test del Brief Aziendale</span>
@@ -466,7 +501,7 @@ Tono diretto, concreto, senza formule generiche.</pre>
                     </p>
 
                     <div class="resource-grid">
-                        <a href="static/unibs/lezione02-slide.pdf" download class="resource-tile">
+                        <a href="static/mami/lezione02-slide.pdf" download class="resource-tile">
                             <div class="resource-icon">
                                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
                             </div>
@@ -476,7 +511,7 @@ Tono diretto, concreto, senza formule generiche.</pre>
                             </div>
                         </a>
 
-                        <a href="static/unibs/canvas02-empathy-swot.pdf" download class="resource-tile">
+                        <a href="static/mami/canvas02-empathy-swot.pdf" download class="resource-tile">
                             <div class="resource-icon">
                                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
                             </div>
@@ -486,7 +521,7 @@ Tono diretto, concreto, senza formule generiche.</pre>
                             </div>
                         </a>
 
-                        <a href="static/unibs/lezione02-dataset-esempio.csv" download class="resource-tile">
+                        <a href="static/mami/lezione02-dataset-esempio.csv" download class="resource-tile">
                             <div class="resource-icon">
                                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
                             </div>
@@ -533,7 +568,7 @@ Evita di inventare dati non presenti nel testo fornito.</pre>
                     </p>
 
                     <div class="resource-grid">
-                        <a href="static/unibs/lezione03-slide.pdf" download class="resource-tile">
+                        <a href="static/mami/lezione03-slide.pdf" download class="resource-tile">
                             <div class="resource-icon">
                                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
                             </div>
@@ -543,7 +578,7 @@ Evita di inventare dati non presenti nel testo fornito.</pre>
                             </div>
                         </a>
 
-                        <a href="static/unibs/canvas03-marketing-plan.pdf" download class="resource-tile">
+                        <a href="static/mami/canvas03-marketing-plan.pdf" download class="resource-tile">
                             <div class="resource-icon">
                                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
                             </div>
@@ -553,7 +588,7 @@ Evita di inventare dati non presenti nel testo fornito.</pre>
                             </div>
                         </a>
 
-                        <a href="static/unibs/template-kpi-budget.xlsx" download class="resource-tile">
+                        <a href="static/mami/template-kpi-budget.xlsx" download class="resource-tile">
                             <div class="resource-icon">
                                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
                             </div>
@@ -617,35 +652,39 @@ Per ogni criticità, suggerisci una correzione concreta.</pre>
         </div>
     </main>
 
-    <!-- FOOTER (identico al resto del sito) -->
+    <!-- FOOTER CON LINK SOCIAL (identico a projects.html) -->
     <footer class="site-footer">
         <div class="container" style="text-align: center; padding: 3rem 0;">
             <div class="social-icons" style="margin-bottom: 1.5rem; display: flex; justify-content: center; align-items: center; gap: 1.5rem;">
+                <!-- Email -->
                 <a href="mailto:alezonin70@gmail.com" aria-label="Email" style="display: flex;">
                     <svg class="icon" width="22" height="22" style="fill: #71717a;"><use xlink:href="static/icons.svg#email"></use></svg>
                 </a>
+                <!-- LinkedIn -->
                 <a href="https://www.linkedin.com/in/zonin/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style="display: flex;">
                     <svg class="icon" width="22" height="22" style="fill: #71717a;"><use xlink:href="static/icons.svg#linkedin"></use></svg>
                 </a>
+                <!-- Bluesky -->
                 <a href="https://bsky.app/profile/alezonin.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Bluesky" style="display: flex;">
                     <svg class="icon" width="22" height="22" style="fill: #71717a;"><use xlink:href="static/icons.svg#bluesky"></use></svg>
                 </a>
+                <!-- Substack -->
                 <a href="https://alessandrozonin.substack.com" target="_blank" rel="noopener noreferrer" aria-label="Substack" style="display: flex;">
                     <svg class="icon" width="22" height="22" style="fill: #71717a;"><use xlink:href="static/icons.svg#substack"></use></svg>
                 </a>
-            </div>
+            </div>            
             <p class="copyright" style="margin: 0; color: #8a8a8a; font-size: 0.9rem;">Alessandro Zonin. Making sense of the social web.</p>
         </div>
     </footer>
 
-    <!-- Lightbox Modal (per eventuali anteprime Canvas) -->
+    <!-- Lightbox Modal -->
     <div id="lightbox" class="lightbox-modal">
         <span class="lightbox-close">&times;</span>
         <img class="lightbox-content" id="lightbox-img">
     </div>
 
+    <!-- Script per Copia Prompt + Lightbox -->
     <script>
-    // 1. Copia Prompt negli appunti
     function copyPrompt(button) {
         const promptText = button.closest('.prompt-body').querySelector('.prompt-code').innerText;
         navigator.clipboard.writeText(promptText).then(() => {
@@ -659,22 +698,27 @@ Per ogni criticità, suggerisci una correzione concreta.</pre>
         });
     }
 
-    // 2. Lightbox (identico a projects.html)
     const modal = document.getElementById("lightbox");
     const modalImg = document.getElementById("lightbox-img");
     const chiudi = document.querySelector(".lightbox-close");
-    const immagini = document.querySelectorAll(".zoomable");
+    const immagini = document.querySelectorAll(".image-mosaic img, .image-video-mosaic img, .zoomable");
 
     immagini.forEach(img => {
+        img.style.cursor = "pointer";
         img.addEventListener("click", function() {
             modal.style.display = "flex";
             modalImg.src = this.src;
         });
     });
 
-    chiudi.addEventListener("click", () => modal.style.display = "none");
-    modal.addEventListener("click", (e) => {
-        if (e.target !== modalImg) modal.style.display = "none";
+    chiudi.addEventListener("click", function() {
+        modal.style.display = "none";
+    });
+
+    modal.addEventListener("click", function(e) {
+        if (e.target !== modalImg) {
+            modal.style.display = "none";
+        }
     });
     </script>
 
